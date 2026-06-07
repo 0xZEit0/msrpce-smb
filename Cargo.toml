@@ -1,0 +1,53 @@
+[package]
+name = "msrpce-smb"
+version = "0.1.0"
+edition = "2021"
+authors = ["Ayoub Habibes <ayoubhabibes@gmail.com>"]
+description = "SMB2/3 named-pipe transport and ncacn_np client support for MS-RPCE"
+repository = "https://github.com/0xZEit0/msrpce-rs"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+keywords = ["smb", "dcerpc", "ms-rpce", "windows", "client"]
+categories = ["network-programming", "encoding"]
+
+[dependencies]
+aes = "0.9"
+cmac = "0.8"
+hmac = "0.13"
+libgssapi-sys = { version = "0.3", optional = true }
+msrpce-dcerpc = { version = "0.1.0", path = "../msrpce-dcerpc" }
+msrpce-ndr = { version = "0.1.0", path = "../msrpce-ndr" }
+sha2 = "0.11"
+sspi = { version = "0.21", optional = true }
+tracing = { version = "0.1", optional = true }
+
+[dev-dependencies]
+uuid = { version = "1", default-features = false }
+
+[features]
+default = ["ntlm-sspi"]
+kerberos-gssapi = ["dep:libgssapi-sys", "msrpce-dcerpc/kerberos-gssapi"]
+live-tests = []
+ntlm = ["ntlm-sspi"]
+ntlm-sspi = ["dep:sspi", "msrpce-dcerpc/ntlm-sspi"]
+tracing = ["dep:tracing"]
+
+[[example]]
+name = "generic_rpc_bind"
+required-features = ["ntlm-sspi"]
+
+[[example]]
+name = "high_level_kerberos"
+required-features = ["kerberos-gssapi"]
+
+[[example]]
+name = "high_level_ntlm"
+required-features = ["ntlm-sspi"]
+
+[[example]]
+name = "rpc_connect_kerberos"
+required-features = ["kerberos-gssapi"]
+
+[[example]]
+name = "rpc_connect_ntlm"
+required-features = ["ntlm-sspi"]

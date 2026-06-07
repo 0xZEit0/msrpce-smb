@@ -1,0 +1,26 @@
+[package]
+name = "msrpce-smb-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+msrpce-smb = { path = "..", default-features = false }
+
+[[bin]]
+name = "smb2_header_decode"
+path = "fuzz_targets/smb2_header_decode.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "smb2_packet_decode"
+path = "fuzz_targets/smb2_packet_decode.rs"
+test = false
+doc = false
+bench = false
